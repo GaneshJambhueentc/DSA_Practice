@@ -1,0 +1,10 @@
+class Solution{
+public:
+    int upperBound(vector<int> &nums, int x){
+        auto it = upper_bound(nums.begin(),nums.end(),x);
+
+        int index = it - nums.begin();
+
+        return index;
+    }
+};
