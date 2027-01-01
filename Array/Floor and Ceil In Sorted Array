@@ -1,0 +1,45 @@
+class Solution {
+    private:
+    int findFloor(vector<int> nums, int x){
+        int st=0,end=nums.size()-1;
+        int ans=-1;
+
+        while(st<=end){
+            int mid=st+(end-st)/2;
+
+            if(nums[mid]<=x){
+                ans=nums[mid];
+                st=mid+1;
+            }else{
+                end=mid-1;
+            }
+        }
+        return ans;
+    }
+
+
+    int findCeil(vector<int> nums, int x){
+      int st=0,end=nums.size()-1;
+      int ans=-1;
+
+      while(st<=end){
+        int mid=st+(end-st)/2;
+
+        if(nums[mid]>=x){
+            ans=nums[mid];
+            end=mid-1;
+        }else{
+            st=mid+1;
+        }
+      }
+      return ans;
+    }
+
+public:
+    vector<int> getFloorAndCeil(vector<int> nums, int x) {
+        int floor =findFloor(nums,x);
+        int ceil = findCeil(nums,x);
+
+        return {floor , ceil};
+    }
+};
